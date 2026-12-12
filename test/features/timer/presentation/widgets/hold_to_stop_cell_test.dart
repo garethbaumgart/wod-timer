@@ -1,6 +1,7 @@
 // HOLD TO STOP on its own: the hold confirms once at 0.8s, letting go
 // early rewinds and hints, a cancelled pointer rewinds quietly, a disabled
-// cell ignores the finger, and a screen reader confirms with long press.
+// cell ignores the finger, a screen reader confirms with long press, and
+// a finger that outlives the cell does nothing when it lifts.
 import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -94,6 +95,48 @@ void main() {
     expect(shortPresses, 0);
     expect(confirmed, 0);
     expect(fill, findsNothing);
+  });
+
+  // WHARFWOD-5 (Sentry, 2.7.1 build 24, 10 Dec 2026): prep ran out with a
+  // finger resting on the cell. The screen swapped the slab, the cell was
+  // disposed, and the lift still reached its listener, which stopped a
+  // disposed controller: "Null check operator used on a null value".
+  testWidgets('a lift after the cell has gone does nothing', (tester) async {
+    await pump(tester);
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byType(HoldToStopCell)),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(fill, findsOneWidget);
+
+    // The workout moves on under the finger: the cell leaves the tree.
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+    expect(find.byType(HoldToStopCell), findsNothing);
+
+    await gesture.up();
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(shortPresses, 0, reason: 'no hint for a screen that has gone');
+    expect(confirmed, 0);
+  });
+
+  testWidgets('a cancel after the cell has gone does nothing', (tester) async {
+    await pump(tester);
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byType(HoldToStopCell)),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+    expect(find.byType(HoldToStopCell), findsNothing);
+
+    await gesture.cancel();
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(shortPresses, 0);
+    expect(confirmed, 0);
   });
 
   testWidgets('the hint brightens the cell; disabled greys the label', (

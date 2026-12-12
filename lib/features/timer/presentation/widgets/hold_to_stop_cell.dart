@@ -67,8 +67,12 @@ class _HoldToStopCellState extends State<HoldToStopCell>
     _fill.forward(from: 0);
   }
 
+  // A finger can outlive the cell: prep runs out, or the workout ends,
+  // while it is still down, and the lift is delivered to the listener
+  // that took the press even though this state is gone. The controller is
+  // disposed by then, so a late lift or cancel does nothing.
   void _release() {
-    if (!_holding) return;
+    if (!mounted || !_holding) return;
     _holding = false;
     if (_confirmed) return;
     _fill
@@ -78,7 +82,7 @@ class _HoldToStopCellState extends State<HoldToStopCell>
   }
 
   void _cancel() {
-    if (!_holding) return;
+    if (!mounted || !_holding) return;
     _holding = false;
     if (_confirmed) return;
     _fill
