@@ -21,7 +21,7 @@ TelemetrySend? debugTelemetrySend;
 /// Review builds are release builds and do emit, so they must be told apart
 /// from real users; so must a release build on a simulator or an emulator
 /// (the ship gates and the capture runs), which carries no sandbox receipt
-/// at all. See docs/TEST_DEVICES.md.
+/// at all. Aptabase dashboards filter on `is_test = 0`.
 enum TestReason {
   none,
   sandboxReceipt,

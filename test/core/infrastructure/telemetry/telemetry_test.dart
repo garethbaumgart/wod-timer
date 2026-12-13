@@ -1,7 +1,7 @@
 // Telemetry gating: events go nowhere unless main() initialised Aptabase
 // in a release build, and a call can never throw into the workout. Every
 // event carries `is_test` and `test_reason`, so test runs can be filtered
-// out of the funnel (docs/TEST_DEVICES.md).
+// out of the funnel.
 import 'dart:async';
 import 'dart:io';
 

@@ -22,3 +22,12 @@ beep), under about 1.2 seconds, dry (no reverb or music), same voice and mic
 setup as the pack's other clips. Volume doesn't matter: new clips go through
 `tool/audio/level_voices.py`. Once they arrive, wire them into the cue logic
 on phone and watch.
+
+## Open, waiting on Gareth's decision
+
+- Wear OS: a right swipe on the live screen closes the app to the watch face
+  (the workout runs on; the chip brings it back). `userSwipeEnabled = false`
+  does not stop the window's own swipe-to-dismiss.
+- Wear OS heart rate: needs BODY_SENSORS and Play's Health declaration.
+- RUN IN WORKOUT for AMRAP and For Time: only EMOM and Tabata are composed
+  (`ios/WODTimerWatch/Services/WorkoutHandoff.swift`).

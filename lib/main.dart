@@ -26,7 +26,9 @@ const _sentryEnv = String.fromEnvironment(
 const _aptabaseKey = String.fromEnvironment('APTABASE_KEY');
 
 /// How long the test-device check may take before a run counts as a real
-/// user. Events wait at most this long; nothing else waits at all.
+/// user. Events wait at most this long; nothing else waits at all. Not the
+/// 2 s other apps use: the platform channel answers only once the activity
+/// is up, which took over 2 s on a cold emulator and read it as `none`.
 const _testDeviceCap = Duration(seconds: 10);
 
 Future<void> main() async {
