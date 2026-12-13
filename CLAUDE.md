@@ -1,37 +1,19 @@
-# Claude Code Instructions
+# Wharf WOD
 
-## Project Overview
+Free Flutter gym timer (AMRAP, For Time, EMOM, Tabata, Today's WOD) with voice cues, plus the Apple Watch app (`ios/WODTimerWatch`) and Wear OS app (`android/wear`). Part of the Mentalmetal portfolio.
 
-The Wharf WOD Timer (formerly "WOD Timer") — a CrossFit-style workout timer (AMRAP /
-For Time / EMOM / Tabata) with voice cues and a watchOS companion app.
-Flutter + Domain-Driven Design. Part of the Mentalmetal portfolio
-(bundle id `app.mentalmetal.wharfwod`, free app, no IAP in v1).
+## Rules
+- Use `fvm flutter` and `fvm dart`. Flutter bumps go through the mentalmetal-flutter-upgrade skill.
+- Never run build_runner: the generated files are copied in and gitignored.
+- Branch per change; merge to main with `--no-ff`, push, delete the branch.
+- A change to `TimerSession.tick` or `TimerNotifier` adds a regression test, including a large catch-up delta.
+- Today's WOD changes must leave a single timer started on its own behaving exactly as before.
+- No presets or workout history without Gareth's decision.
+- Phone releases leave the Apple Watch and Wear OS apps untouched.
+- No new voice clips or cue lines without Gareth. Telemetry carries no personal data.
+- Not automated on purpose: watch SwiftUI layouts (check the `--capture` scenes on all four sizes), thin SDK wrappers, pixel goldens.
 
-## Toolchain
-
-Pinned via FVM — always use `fvm flutter` / `fvm dart`. Version bumps go
-through the `mentalmetal-flutter-upgrade` skill only.
-
-## Workflow
-
-- Branch per change, merge to `main` with `--no-ff`, push, delete the branch
-  (portfolio convention).
-- `fvm flutter analyze` (0 errors/warnings) and `fvm flutter test` must be
-  green before merging.
-- Timer correctness is sacred: any change to `TimerSession.tick` or
-  `TimerNotifier` needs regression tests, including the large-delta
-  (app-suspension) cases.
-
-## Architecture
-
-See `ARCHITECTURE.md` for DDD patterns, layer responsibilities, and coding
-conventions. v1 has no persistence layer beyond SharedPreferences for
-settings — presets/history were cut; don't resurrect dead code without a
-feature decision.
-
-## Portfolio context
-
-- Telemetry: Sentry + Aptabase, keys via Doppler project `wharfwod`
-  (`scripts/with-secrets.sh`), release-mode gated, no PII.
-- Store state of record: `mentalmetal-app-bootstrap/state/apps/wharfwod.yaml`.
-- Ship via the `mentalmetal-ship` skill once setup-deploy has been run.
+## Gate and state
+- Gate: `scripts/test_gate.sh --quick`; the ship skill runs `--full <platform>` before every upload.
+- Open work, printed at every ship: `docs/SHIP_REMINDERS.md`.
+- Store state of record: `mentalmetal-app-bootstrap/state/apps/wharfwod.yaml` in the portfolio repo.
