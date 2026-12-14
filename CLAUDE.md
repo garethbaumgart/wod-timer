@@ -3,10 +3,9 @@
 Free Flutter gym timer (AMRAP, For Time, EMOM, Tabata, Today's WOD) with voice cues, plus the Apple Watch app (`ios/WODTimerWatch`) and Wear OS app (`android/wear`). Part of the Mentalmetal portfolio.
 
 ## Rules
-- Use `fvm flutter` and `fvm dart`. Flutter bumps go through the mentalmetal-flutter-upgrade skill.
+- Flutter bumps go through the mentalmetal-flutter-upgrade skill.
 - Never run build_runner: the generated files are copied in and gitignored.
 - Branch per change; merge to main with `--no-ff`, push, delete the branch.
-- A change to `TimerSession.tick` or `TimerNotifier` adds a regression test, including a large catch-up delta.
 - Today's WOD changes must leave a single timer started on its own behaving exactly as before.
 - No presets or workout history without Gareth's decision.
 - Phone releases leave the Apple Watch and Wear OS apps untouched.
